@@ -1,0 +1,33 @@
+.snackbar {
+  position: fixed;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  z-index: 60;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: var(--esp-3) var(--esp-5);
+  border-radius: var(--forma-m);
+  background: var(--inverse-surface);
+  color: var(--inverse-on-surface);
+  font-size: var(--fs-l);
+  font-weight: 500;
+  box-shadow: var(--elev-3);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px) scale(0.96);
+  transition: opacity var(--t-salida) var(--salida), transform var(--t-salida) var(--salida);
+}
+
+.snackbar.show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  transition: opacity var(--t-media) var(--suave), transform var(--t-espacial) var(--resorte);
+}
+
+@media (min-width: 900px) {
+  .snackbar {
+    bottom: var(--esp-6);
+    left: calc(50% + var(--riel) / 2);
+    max-width: min(480px, calc(100% - var(--riel) - 32px));
+  }
+}

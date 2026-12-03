@@ -1,0 +1,77 @@
+button.toggle {
+  display: flex;
+  width: 100%;
+  height: var(--alto-btn-s);
+  margin: var(--esp-3) 0 var(--esp-1);
+  padding: 0 var(--esp-4);
+  justify-content: space-between;
+  background: var(--surface-high);
+  color: var(--on-surface);
+  font-size: var(--fs-m);
+}
+
+button.toggle .flecha {
+  transition: transform var(--t-espacial) var(--resorte);
+}
+
+button.toggle:active {
+  background: color-mix(in srgb, var(--on-surface) 8%, var(--surface-high));
+}
+
+@media (hover: hover) {
+  button.toggle:hover {
+    background: color-mix(in srgb, var(--on-surface) 8%, var(--surface-high));
+  }
+}
+
+.historial {
+  display: grid;
+  grid-template-columns: 62px max-content minmax(0, 1fr) max-content var(--alto-btn-s);
+  column-gap: var(--esp-2);
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--outline-variant) transparent;
+  overscroll-behavior: contain;
+}
+
+.historial li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  min-height: 36px;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--outline-variant);
+  font-size: var(--fs-m);
+}
+
+.historial li:last-child {
+  border-bottom: none;
+}
+
+.historial li.previo {
+  opacity: 0.7;
+}
+
+.historial .nota {
+  overflow: hidden;
+  color: var(--on-surface-variant);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 599px) {
+  .historial {
+    grid-template-columns: 54px max-content minmax(0, 1fr) var(--alto-btn-s);
+    column-gap: 6px;
+  }
+
+  .historial .saldo {
+    display: none;
+  }
+}

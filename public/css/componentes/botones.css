@@ -1,0 +1,225 @@
+button,
+.icono-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  height: var(--alto-btn);
+  padding: 0 var(--esp-5);
+  border: none;
+  border-radius: var(--forma-full);
+  background: var(--primary);
+  color: var(--on-primary);
+  font: 600 var(--fs-l) 'Roboto Flex', Roboto, system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-radius var(--t-espacial) var(--resorte), background var(--t-rapida) var(--suave), color var(--t-rapida) var(--suave), box-shadow var(--t-media) var(--suave), transform var(--t-espacial) var(--resorte);
+}
+
+button:active {
+  background: color-mix(in srgb, var(--on-primary) 10%, var(--primary));
+}
+
+@media (hover: hover) {
+  button:hover {
+    background: color-mix(in srgb, var(--on-primary) 10%, var(--primary));
+  }
+}
+
+@media (hover: hover) {
+  button:not([class]):hover,
+  button.peligro:hover {
+    box-shadow: var(--elev-1);
+  }
+}
+
+button:active {
+  border-radius: var(--forma-s);
+  transform: scale(0.97);
+  box-shadow: none;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+  pointer-events: none;
+}
+
+button:focus-visible,
+.celda:focus-visible,
+.fila:focus-visible,
+.grupo-cab:focus-visible,
+.prestamo-card:focus-visible,
+.paso:focus-visible {
+  outline: var(--anillo);
+  outline-offset: 2px;
+}
+
+button.sec {
+  background: var(--secondary-container);
+  color: var(--on-surface);
+}
+
+button.sec:active {
+  background: color-mix(in srgb, var(--on-surface) 8%, var(--secondary-container));
+}
+
+@media (hover: hover) {
+  button.sec:hover {
+    background: color-mix(in srgb, var(--on-surface) 8%, var(--secondary-container));
+  }
+}
+
+button.del {
+  flex: none;
+  width: var(--alto-btn-s);
+  height: var(--alto-btn-s);
+  padding: 0;
+  background: transparent;
+  color: var(--error);
+  font-size: var(--fs-m);
+}
+
+button.del:active {
+  background: color-mix(in srgb, var(--error) 12%, transparent);
+}
+
+@media (hover: hover) {
+  button.del:hover {
+    background: color-mix(in srgb, var(--error) 12%, transparent);
+  }
+}
+
+.icono-btn {
+  width: var(--alto-btn);
+  padding: 0;
+  background: transparent;
+  color: var(--on-surface-variant);
+}
+
+.icono-btn:active {
+  background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+}
+
+@media (hover: hover) {
+  .icono-btn:hover {
+    background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+  }
+}
+
+.icono-btn:active {
+  border-radius: var(--forma-xs);
+}
+
+.icono-btn.activo {
+  border-radius: var(--forma-xs);
+  background: var(--secondary-container);
+  color: var(--on-surface);
+}
+
+@media (hover: hover) {
+  .icono-btn.activo:hover {
+    border-radius: var(--forma-xs);
+    background: var(--secondary-container);
+    color: var(--on-surface);
+  }
+}
+
+.icono-btn .ico {
+  width: var(--ico-l);
+  height: var(--ico-l);
+}
+
+.segmentos {
+  display: inline-flex;
+  margin-top: var(--esp-3);
+  overflow: hidden;
+  border: 1px solid var(--outline);
+  border-radius: var(--forma-full);
+}
+
+.segmentos button {
+  height: var(--alto-btn);
+  padding: 0 var(--esp-5);
+  border-radius: 0;
+  background: transparent;
+  color: var(--on-surface);
+  font-size: var(--fs-l);
+}
+
+.segmentos button+button {
+  border-left: 1px solid var(--outline);
+}
+
+.segmentos button:active {
+  background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+}
+
+@media (hover: hover) {
+  .segmentos button:hover {
+    background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+  }
+}
+
+.segmentos button.activo {
+  background: var(--secondary-container);
+}
+
+@media (hover: hover) {
+  .segmentos button.activo:hover {
+    background: var(--secondary-container);
+  }
+}
+
+button.peligro {
+  background: var(--error);
+  color: var(--error-container);
+}
+
+button.peligro:active {
+  background: color-mix(in srgb, var(--error-container) 12%, var(--error));
+}
+
+@media (hover: hover) {
+  button.peligro:hover {
+    background: color-mix(in srgb, var(--error-container) 12%, var(--error));
+  }
+}
+
+button.alerta {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+
+button.alerta:active {
+  background: color-mix(in srgb, var(--error) 14%, var(--error-container));
+}
+
+@media (hover: hover) {
+  button.alerta:hover {
+    background: color-mix(in srgb, var(--error) 14%, var(--error-container));
+  }
+}
+
+.acciones-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--esp-2);
+}
+
+.acciones-datos>button {
+  min-width: 0;
+  height: auto;
+  min-height: var(--alto-btn);
+  padding: var(--esp-2) var(--esp-4);
+  line-height: var(--lh-ajustado);
+  text-align: center;
+  white-space: normal;
+}
+
+@media (max-width: 359px) {
+  .acciones-datos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

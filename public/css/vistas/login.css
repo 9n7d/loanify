@@ -1,0 +1,146 @@
+.acceso {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(var(--esp-4), env(safe-area-inset-top, 0px)) var(--esp-4) max(var(--esp-4), env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--primary-container) 60%, var(--surface)) 0%, var(--surface) 62%);
+  overscroll-behavior: contain;
+  animation: velo-aparecer var(--t-media) var(--suave);
+}
+
+.acceso.saliendo {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-salida) var(--salida);
+}
+
+.acceso.saliendo .acceso-caja {
+  transform: scale(0.96) translateY(8px);
+  transition: transform var(--t-salida) var(--salida);
+}
+
+.acceso-caja {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+  width: 100%;
+  max-width: 360px;
+  margin: auto;
+  padding: var(--esp-6);
+  border-radius: var(--forma-xl);
+  background: var(--surface-low);
+  box-shadow: var(--elev-2);
+  animation: aparecer var(--t-lenta) var(--resorte) backwards;
+}
+
+.acceso-caja h1 {
+  margin: 0;
+  font-size: var(--fs-3xl);
+  font-weight: 600;
+  line-height: var(--lh-ajustado);
+  letter-spacing: -0.02em;
+}
+
+.acceso-caja .segmentos {
+  position: relative;
+  align-self: stretch;
+  margin-top: 0;
+}
+
+.segmentos-indicador {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 6px);
+  border-radius: var(--forma-full);
+  background: var(--secondary-container);
+  transition: transform var(--t-espacial) var(--suave);
+}
+
+.segmentos[data-activo="deudor"] .segmentos-indicador {
+  transform: translateX(calc(100% + 6px));
+}
+
+.acceso-caja .segmentos button,
+.acceso-caja .segmentos button.activo {
+  position: relative;
+  flex: 1;
+  padding: 0 var(--esp-3);
+  border-left: 0;
+  border-radius: var(--forma-full);
+  background: transparent;
+  transition: color var(--t-rapida) var(--suave), background var(--t-rapida) var(--suave);
+}
+
+@media (hover: hover) {
+  .acceso-caja .segmentos button.activo:hover {
+    position: relative;
+    flex: 1;
+    padding: 0 var(--esp-3);
+    border-left: 0;
+    border-radius: var(--forma-full);
+    background: transparent;
+    transition: color var(--t-rapida) var(--suave), background var(--t-rapida) var(--suave);
+  }
+
+  .acceso-caja .segmentos button:not(.activo):hover {
+    background: color-mix(in srgb, var(--on-surface) 8%, transparent);
+  }
+}
+
+.acceso-caja .segmentos button:active {
+  transform: none;
+}
+
+.acceso-caja .segmentos button:focus-visible {
+  outline-offset: -3px;
+}
+
+.acceso-campos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+}
+
+.acceso-campos.cambia {
+  animation: campos-entrar var(--t-media) var(--entrada) backwards;
+}
+
+.acceso-campos.desde-derecha {
+  --desplazamiento: 16px;
+}
+
+.acceso-campos.desde-izquierda {
+  --desplazamiento: -16px;
+}
+
+@keyframes campos-entrar {
+  from {
+    opacity: 0;
+    transform: translateX(var(--desplazamiento, 0)) translateY(4px);
+  }
+}
+
+.acceso-caja>button {
+  align-self: stretch;
+}
+
+#accesoError:empty {
+  display: none;
+}
+
+#accesoError {
+  font-size: var(--fs-m);
+}
+
+@media (min-width: 600px) {
+  .acceso-caja {
+    max-width: 380px;
+    padding: 28px;
+  }
+}

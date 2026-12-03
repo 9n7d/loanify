@@ -1,0 +1,288 @@
+main {
+  max-width: calc(var(--contenido) + 2 * var(--pagina-pad));
+  margin: 0 auto;
+  padding:
+    calc(max(8px, env(safe-area-inset-top, 0px)) + var(--alto-barra) + var(--separacion))
+    max(var(--pagina-pad), env(safe-area-inset-right, 0px))
+    calc(96px + env(safe-area-inset-bottom, 0px))
+    max(var(--pagina-pad), env(safe-area-inset-left, 0px));
+}
+
+section {
+  min-width: 0;
+  margin-bottom: var(--separacion);
+  padding: var(--seccion-pad-v) var(--seccion-pad-h);
+  border-radius: var(--forma-xl);
+  background: var(--surface-low);
+}
+
+.topbar {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top, 0px));
+  right: max(var(--pagina-pad), env(safe-area-inset-right, 0px));
+  left: max(var(--pagina-pad), env(safe-area-inset-left, 0px));
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  max-width: var(--contenido);
+  height: var(--alto-barra);
+  margin-inline: auto;
+}
+
+.topbar-titulo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  height: var(--alto-barra);
+  padding: 0 var(--esp-5);
+  border-radius: var(--forma-xl);
+  background: var(--vidrio);
+  box-shadow: var(--elev-2), var(--borde-vidrio);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  line-height: var(--lh-ajustado);
+}
+
+.topbar-acciones {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.topbar h1 {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar-sub {
+  display: flex;
+  gap: var(--esp-2);
+  overflow: hidden;
+  color: var(--on-surface-variant);
+  font-size: var(--fs-s);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.topbar .icono-btn {
+  width: var(--alto-barra);
+  height: var(--alto-barra);
+  background: var(--vidrio);
+  color: var(--on-surface-variant);
+  box-shadow: var(--elev-2), var(--borde-vidrio);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+}
+
+.topbar .icono-btn .ico {
+  width: var(--ico-xl);
+  height: var(--ico-xl);
+}
+
+.topbar .icono-btn:active {
+  background: var(--secondary-container);
+  color: var(--on-surface);
+}
+
+@media (hover: hover) {
+  .topbar .icono-btn:hover {
+    background: var(--secondary-container);
+    color: var(--on-surface);
+  }
+}
+
+.dock {
+  --ind-escala: calc(60 / 52);
+  position: fixed;
+  bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  gap: 2px;
+  padding: 6px;
+  border-radius: var(--forma-xl);
+  background: var(--vidrio);
+  box-shadow: var(--elev-3), var(--borde-vidrio);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  transform: translateX(-50%);
+  transition: transform var(--t-espacial) var(--suave);
+}
+
+.dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 68px;
+  height: auto;
+  padding: 6px 0 5px;
+  border-radius: var(--forma-l);
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: border-radius var(--t-espacial) var(--resorte), background var(--t-rapida) var(--suave), color var(--t-rapida) var(--suave), transform var(--t-espacial) var(--resorte);
+}
+
+@media (hover: hover) {
+  .dock-item:hover {
+    background: color-mix(in srgb, var(--on-surface) 6%, transparent);
+  }
+}
+
+.dock-item:active {
+  border-radius: var(--forma-l);
+  background: color-mix(in srgb, var(--on-surface) 10%, transparent);
+  transform: scale(0.96);
+}
+
+.dock-item.activo {
+  color: var(--on-surface);
+}
+
+.dock-ind {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 28px;
+  isolation: isolate;
+}
+
+.dock-ind::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--forma-full);
+  background: transparent;
+  transition: transform var(--t-espacial) var(--resorte), background var(--t-rapida) var(--suave), border-radius var(--t-espacial) var(--resorte);
+}
+
+.dock-item.activo .dock-ind::before {
+  background: var(--secondary-container);
+  transform: scaleX(var(--ind-escala));
+}
+
+.dock-item:active .dock-ind::before {
+  border-radius: var(--forma-xs);
+}
+
+.dock-item .ico {
+  width: var(--ico-xl);
+  height: var(--ico-xl);
+  transition: transform var(--t-espacial) var(--resorte);
+}
+
+.dock-item.activo .ico {
+  transform: scale(1.1);
+}
+
+.dock-nuevo .dock-ind {
+  color: var(--on-primary);
+}
+
+.dock-nuevo .dock-ind::before,
+.dock-nuevo.activo .dock-ind::before {
+  background: var(--primary);
+}
+
+.dock-nuevo.activo .dock-ind::before {
+  border-radius: var(--forma-s);
+}
+
+body:not([data-rol="deudor"]) .solo-deudor {
+  display: none;
+}
+
+body[data-rol="deudor"] .solo-admin {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .dock {
+    will-change: transform;
+  }
+
+  .dock-oculto .dock {
+    transform: translate(-50%, calc(100% + 24px));
+  }
+}
+
+@media (max-width: 359px) {
+  .dock-item {
+    width: 60px;
+  }
+
+  .dock {
+    --ind-escala: 1;
+  }
+
+  .dock-ind {
+    width: 48px;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .dock {
+    gap: var(--esp-1);
+  }
+
+  .dock-item {
+    width: 84px;
+  }
+
+  .dock {
+    --ind-escala: calc(64 / 56);
+  }
+
+  .dock-ind {
+    width: 56px;
+  }
+}
+
+@media (min-width: 900px) {
+  body {
+    padding-left: var(--riel);
+  }
+
+  main {
+    padding-bottom: calc(var(--esp-6) + var(--esp-4));
+  }
+
+  .topbar {
+    left: calc(var(--riel) + var(--pagina-pad));
+  }
+
+  .dock {
+    top: 50%;
+    bottom: auto;
+    left: var(--esp-3);
+    flex-direction: column;
+    transform: translateY(-50%);
+  }
+
+  .dock-item {
+    width: 66px;
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar-titulo,
+  .topbar .icono-btn,
+  .dock {
+    background: color-mix(in srgb, var(--surface-high) 97%, transparent);
+  }
+}

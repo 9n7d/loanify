@@ -1,0 +1,52 @@
+.titulo-info {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+}
+
+.info-btn {
+  position: relative;
+  width: 28px;
+  height: 28px;
+}
+
+.info-btn::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.info-btn .ico {
+  width: var(--ico-m);
+  height: var(--ico-m);
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% - var(--esp-1));
+  left: var(--esp-4);
+  z-index: 5;
+  width: max-content;
+  max-width: min(300px, calc(100% - 2 * var(--esp-4)));
+  padding: var(--esp-3) var(--esp-4);
+  border-radius: var(--forma-m);
+  background: var(--inverse-surface);
+  color: var(--inverse-on-surface);
+  font-size: var(--fs-m);
+  font-weight: 500;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.92);
+  transform-origin: top left;
+  transition: opacity var(--t-salida) var(--salida), transform var(--t-salida) var(--salida), visibility 0s linear var(--t-salida);
+  visibility: hidden;
+}
+
+.popover.abierto {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+  transition: opacity var(--t-media) var(--suave), transform var(--t-espacial) var(--resorte), visibility 0s;
+  visibility: visible;
+}

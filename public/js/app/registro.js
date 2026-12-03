@@ -1,0 +1,22 @@
+import { confirmarColor, elegirColor, elegirModo, elegirMoneda, elegirTema } from '../modules/ajustes.js';
+import { copiarCodigo, copiarComprobante, descargarComprobante, imprimirComprobante } from '../modules/comprobantes.js';
+import { borrarTodo, elegirArchivo, exportarDatos } from '../modules/datos.js';
+import { aplicarMora, previewMora, quitarRecargo } from '../modules/mora.js';
+import { borrarPago, registrarPagoCuota } from '../modules/pagos.js';
+import { abrirEditar, abrirRefinanciar, borrarPrestamo, crearPrestamo, guardarEdicion, refinanciar, seleccionar } from '../modules/prestamos.js';
+import { abrirRespaldos, confirmarRestauracion, descargarRespaldo, pedirRestauracion } from '../modules/respaldos.js';
+import { cambiarPestana, entrar, salir } from '../modules/sesion.js';
+import { abrirAcerca, copiarCorreo } from '../ui/vistas/acerca.js';
+import { alternarDesplegable, alternarInfoMoneda } from '../ui/vistas/ajustes.js';
+import { abrirCuota } from '../ui/vistas/calendario.js';
+import { alternarOpcionMultiple, alternarSelector, elegirOpcion } from '../ui/componentes/campos.js';
+import { ajustaModo, previews } from '../ui/vistas/formularios.js';
+import { alternarHistorial } from '../ui/vistas/historial.js';
+import { alternarSelectorTema } from '../ui/componentes/selector-tema.js';
+import { alternarMenuAcciones } from '../ui/componentes/menu-acciones.js';
+import { cerrarModal } from '../ui/componentes/modal.js';
+import { irA } from '../ui/layout/navegacion.js';
+import { alternarGrupo } from '../ui/vistas/tarjetas.js';
+import { abrirUsuario, ajustesUsuario, salirUsuario } from '../ui/vistas/usuario.js';
+
+export const ACCIONES = { abrirAcerca, abrirCuota, abrirEditar, abrirRefinanciar, abrirRespaldos, abrirUsuario, ajustaModo, ajustesUsuario, alternarDesplegable, alternarGrupo, alternarHistorial, alternarInfoMoneda, alternarMenuAcciones, alternarOpcionMultiple, alternarSelector, alternarSelectorTema, aplicarMora, borrarPago, borrarPrestamo, borrarTodo, cambiarPestana, cerrarModal, confirmarColor, confirmarRestauracion, copiarCodigo, copiarComprobante, copiarCorreo, crearPrestamo, descargarComprobante, descargarRespaldo, elegirArchivo, elegirColor, elegirModo, elegirMoneda, elegirOpcion, elegirTema, entrar, exportarDatos, guardarEdicion, imprimirComprobante, irA, pedirRestauracion, previewMora, previews, quitarRecargo, refinanciar, registrarPagoCuota, salir, salirUsuario, seleccionar };

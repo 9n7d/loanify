@@ -1,0 +1,68 @@
+.cadena {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: var(--esp-2) 0;
+  padding-bottom: var(--esp-1);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--outline-variant) transparent;
+  overscroll-behavior-x: contain;
+}
+
+.paso {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-width: 96px;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--forma-m);
+  background: var(--surface-high);
+  font-size: var(--fs-s);
+  transition: border-radius var(--t-espacial) var(--resorte), background var(--t-rapida) var(--suave);
+}
+
+.paso[role="button"] {
+  cursor: pointer;
+}
+
+.paso[role="button"]:active {
+  border-radius: var(--forma-xl);
+  background: color-mix(in srgb, var(--primary) 10%, var(--surface-high));
+}
+
+@media (hover: hover) {
+  .paso[role="button"]:hover {
+    border-radius: var(--forma-xl);
+    background: color-mix(in srgb, var(--primary) 10%, var(--surface-high));
+  }
+}
+
+.paso.actual {
+  border-radius: var(--forma-xl);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.paso-n {
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.paso .mut {
+  color: inherit;
+  opacity: 0.75;
+}
+
+.enlace-cadena {
+  display: inline-flex;
+  flex: none;
+  color: var(--on-surface-variant);
+}
+
+.enlace-cadena .ico {
+  transform: rotate(-90deg);
+}

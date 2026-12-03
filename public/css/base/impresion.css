@@ -1,0 +1,18 @@
+#comprobante {
+  display: none;
+}
+
+@media print {
+  body>*:not(#comprobante) {
+    display: none !important;
+  }
+
+  #comprobante {
+    display: block;
+    margin: 0;
+    background: #ffffff;
+    color: #000000;
+    font: 13px/1.6 monospace;
+    white-space: pre-wrap;
+  }
+}

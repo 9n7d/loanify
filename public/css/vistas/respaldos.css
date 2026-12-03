@@ -1,0 +1,86 @@
+.respaldos {
+  max-width: 460px;
+}
+
+.respaldos-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-2);
+}
+
+.respaldos-cab h2 {
+  margin: 0;
+}
+
+.respaldos p {
+  margin: 6px 0 var(--esp-2);
+  font-size: var(--fs-s);
+}
+
+.copias {
+  max-height: 52vh;
+  max-height: 52dvh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--outline-variant) transparent;
+  overscroll-behavior: contain;
+}
+
+.copia {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: 6px var(--esp-1);
+  border-radius: var(--forma-m);
+  transition: background var(--t-rapida) var(--suave), border-radius var(--t-espacial) var(--resorte);
+}
+
+.copia:active {
+  border-radius: var(--forma-xl);
+  background: color-mix(in srgb, var(--on-surface) 6%, transparent);
+}
+
+@media (hover: hover) {
+  .copia:hover {
+    border-radius: var(--forma-xl);
+    background: color-mix(in srgb, var(--on-surface) 6%, transparent);
+  }
+}
+
+.copia-icono {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--forma-m);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.copia.previo .copia-icono {
+  background: var(--warn-container);
+  color: var(--warn);
+}
+
+.copia-icono .ico {
+  width: var(--ico-l);
+  height: var(--ico-l);
+}
+
+.copia-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--fs-m);
+}
+
+.copia-info .mut {
+  font-size: var(--fs-xs);
+}

@@ -1,0 +1,214 @@
+.detalle-cab {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--esp-2);
+}
+
+.detalle-cab>div:first-child {
+  min-width: 0;
+}
+
+.detalle-cab h2 {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--fs-2xl);
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+}
+
+button.codigo {
+  height: 20px;
+  gap: var(--esp-1);
+  padding: 0 var(--esp-2);
+  background: var(--surface-highest);
+  color: var(--on-surface);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+
+button.codigo:active {
+  background: color-mix(in srgb, var(--on-surface) 8%, var(--surface-highest));
+}
+
+@media (hover: hover) {
+  button.codigo:hover {
+    background: color-mix(in srgb, var(--on-surface) 8%, var(--surface-highest));
+  }
+}
+
+button.codigo .ico {
+  width: var(--ico-xs);
+  height: var(--ico-xs);
+}
+
+.acciones {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--esp-1);
+}
+
+.acciones.fin {
+  justify-content: flex-end;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--esp-1);
+  margin: var(--esp-3) 0 var(--esp-2);
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: var(--forma-m);
+  background: var(--surface-high);
+  color: var(--on-surface-variant);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+
+.kpi b {
+  overflow: hidden;
+  color: var(--on-surface);
+  font-size: var(--fs-cifra);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kpi.saldo-kpi {
+  border-radius: var(--forma-xl) var(--forma-xs) var(--forma-xs) var(--forma-xs);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.kpi.saldo-kpi b {
+  color: inherit;
+}
+
+.banner {
+  --campo-fondo: var(--error-container);
+  margin: var(--esp-2) 0;
+  padding: var(--esp-4);
+  border-radius: var(--forma-xl);
+  background: var(--error-container);
+  color: var(--on-error-container);
+  font-size: var(--fs-m);
+}
+
+.banner label,
+.banner .bad {
+  color: inherit;
+}
+
+.banner td,
+.banner th {
+  border-color: color-mix(in srgb, var(--on-error-container) 20%, transparent);
+}
+
+.banner button {
+  background: var(--error);
+  color: var(--error-container);
+}
+
+.banner .campo {
+  border-color: color-mix(in srgb, var(--on-error-container) 50%, transparent);
+  color: var(--on-error-container);
+}
+
+.banner .campo>label,
+.banner .campo-sufijo {
+  color: var(--on-error-container);
+}
+
+.banner .campo:focus-within {
+  border-color: var(--on-error-container);
+  outline-color: var(--on-error-container);
+}
+
+.panel {
+  --campo-fondo: var(--surface-high);
+  margin-top: var(--esp-2);
+  padding: var(--esp-5) var(--esp-4) var(--esp-4);
+  border-radius: var(--forma-xl);
+  background: var(--surface-high);
+}
+
+.panel-titulo {
+  margin: 0;
+  color: var(--primary);
+  font-size: var(--fs-m);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.panel .scroll {
+  margin: 0 calc(var(--esp-1) * -1);
+}
+
+.panel>.campos+div {
+  margin-top: var(--esp-3);
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--esp-3);
+  border-radius: var(--forma-l);
+  background: color-mix(in srgb, var(--error) 8%, var(--surface-high));
+}
+
+.tarjeta .monto {
+  color: var(--error);
+  font-size: var(--fs-3xl);
+  font-weight: 600;
+  line-height: var(--lh-ajustado);
+}
+
+.recargos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: var(--esp-2);
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px var(--esp-3);
+  margin: 0;
+  font-size: var(--fs-s);
+}
+
+.datos dt {
+  color: var(--on-surface-variant);
+}
+
+.datos dd {
+  margin: 0;
+  text-align: right;
+}
+
+@media (max-width: 399px) {
+  .panel,
+  .banner {
+    padding-inline: var(--esp-3);
+  }
+
+  .kpi {
+    padding: var(--esp-2) 10px;
+  }
+
+  .kpi b {
+    font-size: var(--fs-xl);
+  }
+}
